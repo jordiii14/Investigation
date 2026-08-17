@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050608"><title>CASE 001 — The Vanishing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="noise"></div><div class="vignette"></div>
+<div id="timer" class="timer">12:00</div>
+<main id="app">
+<section class="screen active" data-step="0">
+  <div class="classified">TOP SECRET // EYES ONLY</div>
+  <div class="stamp">CASE<br>001</div>
+  <p class="eyebrow">POLICE ARCHIVE · NIGHT SHIFT</p>
+  <h1>THE<br><em>VANISHING</em></h1>
+  <p class="lead">At 23:17, one person disappeared.<br>Four people had access to the scene.<br>Only one story can survive.</p>
+  <button onclick="startCase()">ACCEPT THE CASE</button>
+  <p class="micro">Once you begin, the clock begins.</p>
+</section>
+
+<section class="screen" data-step="1">
+  <p class="eyebrow">CASE BRIEF</p>
+  <h2>Detective <em>Crystal</em></h2>
+  <p>Jordan was found motionless at 23:17. The room showed no forced entry. A small black case containing a private keepsake was missing.</p>
+  <div class="brief">
+    <div><b>VICTIM</b><span>Jordan</span></div>
+    <div><b>SCENE</b><span>House · rear room</span></div>
+    <div><b>WINDOW</b><span>22:50 — 23:17</span></div>
+    <div><b>KNOWN FACT</b><span>Exactly one person is lying.</span></div>
+  </div>
+  <img class="hero-photo" src="assets/jordan.jpg" alt="Jordan">
+  <button onclick="go(2)">ENTER THE SCENE</button>
+</section>
+
+<section class="screen" data-step="2">
+  <p class="eyebrow">SCENE 01 · EVIDENCE</p><h2>Look carefully.</h2>
+  <p>Three clues are genuine. One is deliberately misleading.</p>
+  <div class="evidence">
+    <button onclick="evidence('clock')">🕰️ <b>THE CLOCK</b><span>Stopped at 23:07.</span></button>
+    <button onclick="evidence('note')">📝 <b>THE NOTE</b><span>“Don't trust the quiet one.”</span></button>
+    <button onclick="evidence('glass')">🥃 <b>THE GLASS</b><span>Still warm. No fingerprints.</span></button>
+    <button onclick="evidence('mud')">👣 <b>THE FOOTPRINT</b><span>Wet soil near the rear door.</span></button>
+  </div>
+  <div id="evidenceOut" class="console">SELECT EVIDENCE TO LOG IT.</div>
+  <button id="sceneNext" class="disabled" onclick="go(3)">OPEN SUSPECT FILES</button>
+</section>
+
+<section class="screen" data-step="3">
+  <p class="eyebrow">SCENE 02 · SUSPECTS</p><h2>Four people.<br>Four stories.</h2>
+  <div class="suspects">
+    <article><img src="assets/crystal.jpg"><h3>CRYSTAL</h3><p>Detective / witness</p></article>
+    <article><img src="assets/cousin-a.jpg"><h3>COUSIN A</h3><p>Claims to have left at 22:55.</p></article>
+    <article><img src="assets/cousin-b.jpg"><h3>COUSIN B</h3><p>Claims to have stayed in the living room.</p></article>
+    <article><img src="assets/grandma.jpg"><h3>GRANDMA</h3><p>Claims she heard nothing.</p></article>
+  </div>
+  <button onclick="go(4)">READ THEIR STATEMENTS</button>
+</section>
+
+<section class="screen" data-step="4">
+ <p class="eyebrow">INTERROGATION ROOM</p><h2>Statements</h2>
+ <div class="statement"><b>COUSIN A</b><p>“I left before eleven. I never went near the rear room.”</p></div>
+ <div class="statement"><b>COUSIN B</b><p>“I was in the living room the whole time. Grandma can confirm it.”</p></div>
+ <div class="statement"><b>GRANDMA</b><p>“I saw Cousin B pass the hallway once. I did not see Jordan after 23:00.”</p></div>
+ <div class="statement"><b>CRYSTAL</b><p>“I arrived at 23:04. I saw the room door open. I never entered.”</p></div>
+ <p class="warning">One statement contains a detail that could not have been known.</p>
+ <button onclick="go(5)">CRACK THE FIRST RIDDLE</button>
+</section>
+
+<section class="screen" data-step="5">
+ <p class="eyebrow">CODED EVIDENCE</p><h2>The clock speaks.</h2>
+ <p>On the stopped clock is scratched:</p>
+ <div class="cipher">20 · 18 · 21 · 19 · 20</div>
+ <p class="riddle">“I am not a time. I am a key.<br>Take each number as a letter.<br>A=1, B=2… What word am I hiding?”</p>
+ <input id="cipherInput" autocomplete="off" placeholder="TYPE THE 5-LETTER WORD">
+ <button onclick="checkCipher()">DECRYPT</button>
+ <p id="cipherOut" class="console"></p>
+</section>
+
+<section class="screen" data-step="6">
+ <p class="eyebrow">CODE BROKEN</p><h2>One detail changes everything.</h2>
+ <p>The numbers resolve directly to <b>T R U S T</b>. But the note beside them says:</p>
+ <div class="paper">“The obvious answer is not the final answer. Ask who had the most to lose.”</div>
+ <p class="riddle">Keep the word. You'll need it later.</p>
+ <input id="wordInput" autocomplete="off" placeholder="TYPE THE WORD">
+ <button onclick="checkWord()">SUBMIT</button>
+ <p id="wordOut" class="console"></p>
+</section>
+
+<section class="screen" data-step="7">
+ <p class="eyebrow">LOGIC GRID</p><h2>Catch the lie.</h2>
+ <p>Use everything you know. Exactly <b>one</b> suspect can be the liar.</p>
+ <div class="logic">
+ <p>• Cousin A says she left at 22:55.</p>
+ <p>• Cousin B says she never crossed the hallway.</p>
+ <p>• Grandma says she saw B cross the hallway once.</p>
+ <p>• The rear-door footprint is wet.</p>
+ <p>• Rain started at <b>23:02</b>.</p>
+ <p>• The stopped clock is accurate only if the room was disturbed at 23:07.</p>
+ </div>
+ <p>Who is the <b>most suspicious</b>?</p>
+ <div class="choices">
+  <button onclick="suspect('A')">COUSIN A</button><button onclick="suspect('B')">COUSIN B</button><button onclick="suspect('G')">GRANDMA</button>
+ </div>
+ <p id="suspectOut" class="console"></p>
+</section>
+
+<section class="screen" data-step="8">
+ <p class="eyebrow">HIDDEN EVIDENCE</p><h2>Don't trust the obvious.</h2>
+ <p>Three objects. Only one contains the missing clue.</p>
+ <div class="boxes">
+  <button onclick="box(0)">🕯️<span>CANDLE</span></button>
+  <button onclick="box(1)">📕<span>BOOK</span></button>
+  <button onclick="box(2)">🪞<span>MIRROR</span></button>
+ </div>
+ <p id="boxOut" class="console">Inspect one.</p>
+</section>
+
+<section class="screen" data-step="9">
+ <p class="eyebrow">THE TWIST</p><h2>You were looking for a killer.</h2>
+ <p>But the case file has a problem.</p>
+ <div class="reveal">THE “BODY” WAS NEVER A BODY.</div>
+ <p>Jordan staged the scene. The missing black case was real — but the disappearance was bait.</p>
+ <p>Someone still took the case. And the person who did it knew Jordan was planning the trick.</p>
+ <button onclick="go(10)">FINAL INTERROGATION</button>
+</section>
+
+<section class="screen" data-step="10">
+ <p class="eyebrow">FINAL QUESTION</p><h2>Who took the case?</h2>
+ <p>Final evidence:</p>
+ <div class="finalclues">
+  <p><b>A:</b> Left at 22:55 — but the rear footprint appeared after 23:02.</p>
+  <p><b>B:</b> Says she never crossed the hall — but Grandma saw her there.</p>
+  <p><b>G:</b> Says she heard nothing — but the clock stopped after a loud impact.</p>
+ </div>
+ <p class="warning">You get <b>ONE FINAL ACCUSATION.</b></p>
+ <div class="choices"><button onclick="finalAccuse('A')">COUSIN A</button><button onclick="finalAccuse('B')">COUSIN B</button><button onclick="finalAccuse('G')">GRANDMA</button></div>
+ <p id="finalOut" class="console"></p>
+</section>
+
+<section class="screen ending" data-step="11">
+ <div class="endingIcon">∅</div><p class="eyebrow">ENDING 01</p><h2>THE CASE WENT COLD.</h2>
+ <p>The clock ran out before you could prove who took the case.</p><p>Jordan leaves one final note:</p><div class="paper">“A detective who keeps searching is never really defeated. Try again.”</div>
+ <button onclick="location.reload()">REOPEN CASE</button>
+</section>
+
+<section class="screen ending" data-step="12">
+ <div class="endingIcon">✕</div><p class="eyebrow">ENDING 02</p><h2>WRONG ACCUSATION.</h2>
+ <p>You found the contradiction — but blamed the wrong person.</p><p>The real culprit slips away with the case.</p>
+ <div class="reveal">CASE STATUS: UNSOLVED</div><button onclick="location.reload()">TRY AGAIN</button>
+</section>
+
+<section class="screen ending" data-step="13">
+ <div class="endingIcon">!</div><p class="eyebrow">ENDING 03</p><h2>DETECTIVE FAILED.</h2>
+ <p>Too many false leads were accepted. The evidence trail collapsed.</p>
+ <p>But a tiny message appears:</p><div class="paper">“You were close, detective. Very close.”</div>
+ <button onclick="location.reload()">RESET CASE</button>
+</section>
+
+<section class="screen ending win" data-step="14">
+ <div class="endingIcon">✓</div><p class="eyebrow">ENDING 04 · TRUE ENDING</p><h2>CASE<br><em>SOLVED.</em></h2>
+ <p>You caught the real culprit.</p>
+ <div class="reveal">COUSIN B TOOK THE CASE.</div>
+ <p>But the biggest twist?</p><p><b>Jordan planned the entire disappearance as a test for the one person he trusted to find the truth.</b></p>
+ <p>Then the black case opens...</p>
+ <div class="gift">FOR THE DETECTIVE WHO NEVER GAVE UP.<br><span>💜</span></div>
+ <button onclick="secret()">OPEN THE REAL GIFT</button>
+</section>
+
+<section class="screen ending" data-step="15">
+ <div class="endingIcon">♥</div><p class="eyebrow">CASE 001 · PRIVATE MESSAGE</p>
+ <h2>Crystal.</h2>
+ <p>You solved the mystery.</p><p>But honestly, the whole investigation was just an excuse to tell you something simple:</p>
+ <div class="finalLove">I'M REALLY, REALLY GLAD<br>IT'S YOU.</div>
+ <p>Now go collect your reward from the person who started this ridiculous case. 😂💜</p>
+</section>
+</main>
+<script src="script.js"></script>
+</body></html>
